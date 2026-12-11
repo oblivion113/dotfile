@@ -1,0 +1,24 @@
+# WSL dotfiles manifest.
+#
+# Paths in `source` are relative to wsl/.
+#   [link] — device target(s) symlink into the repo (edits go live immediately)
+#   [copy] — independent files synced explicitly with `push` / `pull`
+
+[link]
+agents-md               = { source = "sysprompt/AGENTS.md",        target = "~/.pi/agent/AGENTS.md" }
+skill-blueprint         = { source = "skills/blueprint",           target = ["~/.pi/agent/skills/blueprint", "~/.gemini/config/skills/blueprint"] }
+skill-creative-naming   = { source = "skills/creative-naming",     target = ["~/.pi/agent/skills/creative-naming", "~/.gemini/config/skills/creative-naming"] }
+skill-konmari           = { source = "skills/konmari",             target = ["~/.pi/agent/skills/konmari", "~/.gemini/config/skills/konmari"] }
+skill-prospect          = { source = "skills/prospect",            target = ["~/.pi/agent/skills/prospect", "~/.gemini/config/skills/prospect"] }
+skill-python-workflow   = { source = "skills/python-workflow",     target = ["~/.pi/agent/skills/python-workflow", "~/.gemini/config/skills/python-workflow"] }
+skill-teaching          = { source = "skills/teaching",            target = ["~/.pi/agent/skills/teaching", "~/.gemini/config/skills/teaching"] }
+skill-writing-docs      = { source = "skills/writing-docs",        target = ["~/.pi/agent/skills/writing-docs", "~/.gemini/config/skills/writing-docs"] }
+skill-wsl-remote-access = { source = "skills/wsl-remote-access",   target = ["~/.pi/agent/skills/wsl-remote-access", "~/.gemini/config/skills/wsl-remote-access"] }
+
+[copy]
+zshrc         = { source = "shell/.zshrc",                target = "~/.zshrc" }
+zshenv        = { source = "shell/.zshenv",               target = "~/.zshenv" }
+zprofile      = { source = "shell/.zprofile",             target = "~/.zprofile" }
+condarc       = { source = "shell/.condarc",              target = "~/.condarc" }
+fzf-config    = { source = "shell/.config/fzf/fzfrc",     target = "~/.config/fzf/fzfrc" }
+search-ignore = { source = "shell/.config/search/ignore", target = "~/.config/search/ignore" }
