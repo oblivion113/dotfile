@@ -1,34 +1,38 @@
 ---
 name: report-html
-description: Use when the user wants an HTML report, presentation, slide deck, or academic briefing (汇报), including when adapting existing material into a consulting-style HTML report.
+description: Triggers when the user needs an HTML report, presentation, or paper to present charts, formulas, experimental results, or business analysis.
 ---
 
-# HTML Reports and Presentations
+# HTML Reports
 
-Agents deliver a self-contained HTML file that readers can open offline, read in a browser, and print to PDF. The report should make sense without JavaScript navigation or interaction.
+Agents produce HTML reports mainly to present charts and formulas clearly. Common scenarios include software coding experiments, scientific experiments or findings, and business analysis, in decreasing order of likelihood.
 
-## Give each page one main point
+## Choose charts that fit the data
 
-Agents use the title to state the finding when the evidence supports it. For example, “Wait times fell at two of the three clinics” tells readers what to look for in a chart. “Wait times fell” hides the exception. Keep units, sources, uncertainty, and caveats close to the claims they qualify.
+Use simple charts for simple data and more elaborate charts for complex data. Avoid complicating simple things.
 
-Agents write in the language the user requests, otherwise matching the user’s language. In Chinese and English, short labels and parallel phrases often read faster than sentences. Use fuller prose when the user requests it or when a shorter version would change the meaning.
+Bad: a fancy heatmap for data that a simple line chart would represent well, or forcing a naturally three-dimensional chart into an ugly two-dimensional form.
 
-## Make comparisons easy to read
+## Match interactivity to the output
 
-Agents choose a chart for a trend, a table for exact values, or a diagram for a relationship when it explains the point better than prose. Label axes and units, and choose scales that show the size of differences accurately. If a chart supports interaction, its print version must show the key comparisons without tooltips or controls.
+Interactivity depends on the purpose of the HTML. For a web page or a presentation that replaces slides, interactive charts such as hover tooltips are a plus. If the final output is a PDF paper or exported images, interaction adds no value.
 
-Use a sans-serif stack that covers English and Chinese, such as `Arial, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif`. Establish hierarchy through type size, weight, spacing, and alignment. Use neutral backgrounds and text with a few shades of one accent hue. Keep contrast high and color meanings consistent. Direct labels or line styles help readers distinguish series in grayscale.
+## Use any suitable tool
 
-Leave space around the evidence. Unless requested, omit repeated elements such as headers, footers, logos, and running titles, except for page numbers. Avoid decorative graphics, gradients, shadows, and motion. Keep the document free of floating controls, navigation buttons, help text, and notifications.
+Agents may build the HTML with Node or any frontend tooling, use Python's standard library for scientific plotting, or even write custom software. Any approach is acceptable.
 
-## Keep source links out of the prose
+## Match titles and structure to the format
 
-Agents cite external evidence with numbers such as `[1]` and list the sources at the end in order of first citation. Reuse the same number for the same URL. Each reference links to the source using its title or URL. When a source title matters to the argument, keep it in the text beside its citation number. Reserve direct inline links for companion articles in the same collection.
+For slides or a blog, section titles may state conclusions, like news headlines about what an experiment found. If the user explicitly wants a paper format, use sections such as Abstract, Introduction, and so on.
 
-## Match the screen and print layouts
+## Paginate only when needed
 
-Agents default to A4 portrait with explicit page containers and `@page { size: A4 portrait; }`. For another format, match the containers and print rules to the requested size and orientation. If the user wants a continuous document, omit fixed page containers and forced breaks.
+A web page needs no extra pagination. For a presentation or paper export, insert page breaks as needed.
 
-Agents may place page breaks while drafting to keep headings with their evidence and charts with their captions. Omit the cover unless requested. A cover uses the same size and orientation as the body, with a page break after it in a paginated report.
+## Keep decoration minimal
 
-Before delivery, Agents inspect the report on screen and in print preview. Check the language, page size and orientation, page breaks, chart labels, colors, and static versions of interactive figures. Look for clipped content, blank pages, and stray text or controls.
+Avoid headers and footers other than page numbers, because the user dislikes decoration before the content is settled. Final decoration is a separate later step, so Agents should not add everything at once. Page numbers are optional; content comes first. Headings and fonts need no special styling. Agents only need to ensure that formulas and charts typeset correctly; charts may be decorated where helpful.
+
+## Preferred aesthetic
+
+This skill shifts the default AI format toward the user's preferred aesthetic. For scientific reports, emphasize charts and formulas. For business analysis, follow internal templates from investment banks or the Big Four. Use the plainest decoration: a white background, no stray text, important information in the most prominent position, and a sensible layout. This reads most comfortably in the current era of abundant AI output.
