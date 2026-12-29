@@ -1,6 +1,8 @@
-# ~/.zshrc — interactive zsh configuration for WSL.
+# ~/.zshrc — WSL-only interactive settings.
+# OS-independent tool setup (fzf, zoxide, starship, conda, thefuck, ...)
+# lives in shell/common and is sourced at the end.
 
-# History
+# ---- History ----
 HISTFILE=~/.zsh_history
 HISTSIZE=2000
 SAVEHIST=2000
@@ -8,14 +10,14 @@ setopt APPEND_HISTORY
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_IGNORE_SPACE
 
-# Completion
+# ---- Completion ----
 autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 
 # Terminal window title: user@host: dir
 precmd() { print -Pn "\e]0;%n@%m: %~\a" }
 
-# Colors & aliases
+# ---- Colors & aliases ----
 if [ -x /usr/bin/dircolors ]; then
   test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
   alias ls='ls --color=auto'
@@ -28,7 +30,8 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
-# WSL interop: open a file or URL with the Windows default app.
+# ---- WSL interop ----
+# Open a file/URL with the Windows default app.
 # Usage: winopen report.pdf  |  winopen img.png https://example.com
 winopen() {
   if [ $# -eq 0 ]; then
@@ -46,38 +49,25 @@ winopen() {
 # Windows host details, e.g. the $WIN shortcut to the Windows user profile
 [ -f "$HOME/.config/secrets/windows.sh" ] && source "$HOME/.config/secrets/windows.sh"
 
-# Node
+# Convert a Markdown file to .docx with the schoolwork report template.
+# Usage: md2docx <file.md>  ->  $WIN/tmp/<file>.docx
+md2docx() {
+  [[ -f $1 ]] || { echo "usage: md2docx <file.md>" >&2; return 1; }
+  local out="${WIN:-/mnt/c/Users/Yolan}/tmp/${${1:t}%.*}.docx"
+  pandoc "$1" -o "$out" --reference-doc="$HOME/schoolwork/module_1.dotx" && echo "-> $out"
+}
+
+# ---- Node ----
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # loads nvm
 # nvm's bash_completion is bash-only and intentionally not loaded.
 
-# fzf
-export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/fzfrc"
-export FZF_DEFAULT_COMMAND="fd --type file --hidden --color never --ignore-file '$HOME/.config/search/ignore'"
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_ALT_C_COMMAND="fd --type directory --hidden --color never --ignore-file '$HOME/.config/search/ignore'"
-source <(fzf --zsh)
+# OS-independent setup
+source "$HOME/.config/zsh/common.zsh"
 
-# ripgrep: include hidden files by default (still respects .gitignore)
-alias rgp='rg --hidden'
-
-# zoxide
-eval "$(zoxide init zsh)"
-alias j=z
-
-# starship
-eval "$(starship init zsh)"
-
-# conda: source the static shell script instead of the `conda init` hook —
-# faster at startup and does not activate base (auto_activate is false).
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
-
-# thefuck
-eval "$(thefuck --alias)"
-
-# API keys live outside the repo in ~/.config/secrets/
-[ -f "$HOME/.config/secrets/keys.sh" ] && source "$HOME/.config/secrets/keys.sh"
-
-# Shared uv-managed venv, Agents' default python (must follow conda so it
-# wins over the base environment).
-export PATH="$HOME/.agents/venv/bin:$PATH"
+# CP2K 2026.2 (local CPU build)
+source "$HOME/software/cp2k-2026.2/install/cp2k_env"
+# Keep total CP2K threads within the 10 physical cores for one or two MPI ranks.
+export OMP_NUM_THREADS=4
+# Avoid nested BLAS threading; CP2K supplies the outer parallelism.
+export OPENBLAS_NUM_THREADS=1

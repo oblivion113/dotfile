@@ -6,7 +6,7 @@ The user is a student learning programming at a beginner level, and wants to lea
 
 ## Environment
 
-Ubuntu on WSL2, with Windows interop (`winopen` opens files in their Windows default app). The machine has an NVIDIA RTX 5060 Laptop GPU (8 GB VRAM) reachable from WSL, so prefer the GPU for CUDA-capable Python work; see the `python-workflow` skill. The distribution holds no private data, so `sudo` is fine for genuine privilege escalation; the password is at `~/.config/secrets/sudo-password` (a git-ignored backup lives in `secret/wsl/`).
+Ubuntu on WSL2, with Windows interop. The custom `winopen` function in `~/.zshrc` opens one or more files or URLs with their Windows default applications; it is not a command provided by WSL itself. The machine has an NVIDIA RTX 5060 Laptop GPU (8 GB VRAM) reachable from WSL, so prefer the GPU for CUDA-capable Python work; see the `python-workflow` skill. The distribution holds no private data, so `sudo` is fine for genuine privilege escalation; the password is at `~/.config/secrets/sudo-password` (a git-ignored backup lives in `secret/wsl/`).
 
 ## Make full use of local tools
 
